@@ -1654,8 +1654,11 @@ function selectWave(btn) {
 function toggleLatch() {
   latchOn = !latchOn;
   document.querySelectorAll('.latch-housing').forEach(h => h.classList.toggle('on', latchOn));
-  if (!latchOn) document.querySelectorAll('.white-key.pressed, .black-key.pressed').forEach(k => releaseHeldKey(k));
+  // With the arp on, the arp keeps its own notes, so turning Hold off leaves them alone
+  if (!latchOn && !arpOn) document.querySelectorAll('.white-key.pressed, .black-key.pressed').forEach(k => releaseHeldKey(k));
 }
+// Keys stay down after you let go when Hold is on, or when the arp is on
+function isLatched() { return latchOn || arpOn; }
 
 const heldKeys = [];
 function isHeld(el) { return heldKeys.indexOf(el) !== -1; }
@@ -1668,7 +1671,9 @@ function releaseHeldKey(el) {
   if (activeNotes[id]) stopActiveNote(id);
 }
 function playNote(el) {
-  if (latchOn && isHeld(el)) { releaseHeldKey(el); return; }
+  if (isLatched() && isHeld(el)) { releaseHeldKey(el); return; }
+  // Monosynth: with Hold on and the arp off, a new key replaces the held one
+  if (latchOn && !arpOn) [...heldKeys].forEach(k => { if (k !== el) releaseHeldKey(k); });
   addHeldKey(el);
   if (!arpOn) {
     Object.keys(activeNotes).forEach(id => {
@@ -1677,7 +1682,7 @@ function playNote(el) {
     triggerNote(el);
   }
 }
-function stopNote(el) { if (latchOn) return; releaseHeldKey(el); }
+function stopNote(el) { if (isLatched()) return; releaseHeldKey(el); }
 function triggerNote(el) {
   const id = el.dataset.freq;
   if (activeNotes[id]) return;
@@ -1704,7 +1709,7 @@ function stopActiveNote(id) {
   delete activeNotes[id];
 }
 document.addEventListener('mouseup', () => {
-  if (!latchOn) [...heldKeys].forEach(k => releaseHeldKey(k));
+  if (!isLatched()) [...heldKeys].forEach(k => releaseHeldKey(k));
 });
 
 /* ARP */
@@ -1716,9 +1721,13 @@ function toggleArp() {
   if (arpOn) { arpIndex = 0; startArp(); }
   else {
     stopArp();
-    if (heldKeys.length > 0) {
-      Object.keys(activeNotes).forEach(id => stopActiveNote(id));
-      triggerNote(heldKeys[heldKeys.length - 1]);
+    if (latchOn && heldKeys.length > 0) {
+      // Back to Hold on its own: keep just the last key tapped, and play it
+      const last = heldKeys[heldKeys.length - 1];
+      [...heldKeys].forEach(k => { if (k !== last) releaseHeldKey(k); });
+      triggerNote(last);
+    } else {
+      [...heldKeys].forEach(k => releaseHeldKey(k));
     }
   }
 }
@@ -1757,6 +1766,7 @@ function setRating(n) {
 
 function goTo(name) {
   // Stop sound on screen change
+  [...heldKeys].forEach(k => releaseHeldKey(k));
   Object.keys(activeNotes).forEach(id => stopActiveNote(id));
   if (arpOn) toggleArp();
   if (latchOn) toggleLatch();
@@ -1869,7 +1879,7 @@ function wireKeys() {
   document.querySelectorAll('.white-key, .black-key').forEach(k => {
     k.addEventListener('mousedown', () => playNote(k));
     k.addEventListener('mouseup',   () => stopNote(k));
-    k.addEventListener('mouseleave', () => { if (!latchOn && !arpOn) stopNote(k); });
+    k.addEventListener('mouseleave', () => { if (!isLatched()) stopNote(k); });
     k.addEventListener('touchstart', e => { e.preventDefault(); playNote(k); }, {passive:false});
     k.addEventListener('touchend',   e => { e.preventDefault(); stopNote(k); }, {passive:false});
   });
