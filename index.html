@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Synths & Synth-ability">
+<meta name="apple-mobile-web-app-title" content="Synths">
 <meta name="description" content="A browser synth that teaches children aged 8 to 12 how sound is made. By Mark Jennings.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Synths &amp; Synth-ability">
@@ -385,6 +385,16 @@ body {
   color: rgba(35, 18, 5, 0.95);
 }
 .ghost-btn:focus { outline: none; }
+/* Done screen: two equal buttons spanning exactly the hairline above, text on one line and centred
+   (the extra 2.2px on the left balances the letter-spacing after the last letter) */
+#view-done .done-actions { width: 320px; max-width: none; align-self: center; flex-shrink: 0; }
+#view-done .done-actions .brass-plate,
+#view-done .done-actions .ghost-btn {
+  flex: 0 0 auto; width: calc(50% - 9px); box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center;
+  white-space: nowrap;
+  padding: 0 8px 0 10.2px;
+}
 
 /* Make noise button — subtle breathing glow, inviting the tap */
 @keyframes buttonBreathe {
@@ -2004,11 +2014,6 @@ window.addEventListener('load', () => { drawScope(); });
 /* ============================================================
    PWA
    ============================================================ */
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  });
-}
 </script>
 </body>
 </html>
