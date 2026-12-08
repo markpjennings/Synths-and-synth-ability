@@ -68,10 +68,10 @@ h1, h2, h3, .kicker, .btn { font-family: var(--head); text-transform: uppercase;
 h1 { font-weight: 800; font-size: clamp(2.75rem, 13vw, 11rem); line-height: .86; letter-spacing: .005em; }
 h2 { font-weight: 800; font-size: clamp(2.25rem, 4.6vw, 3.75rem); line-height: .94; text-wrap: balance; }
 .decision h2 { font-size: clamp(2.9rem, 7.4vw, 6.5rem); line-height: .88; }
-.decision .kicker { font-size: clamp(1.15rem, 1.7vw, 1.5rem); letter-spacing: .2em; color: var(--trace); margin-bottom: .55em; }
+.decision .kicker { font-size: clamp(1.15rem, 1.7vw, 1.5rem); letter-spacing: .02em; color: var(--trace); margin-bottom: .55em; }
 h2.sub { font-size: clamp(1.9rem, 3.4vw, 2.75rem); }
 h3 { font-weight: 700; font-size: 1.6rem; line-height: 1; letter-spacing: .04em; }
-.kicker { font-weight: 700; font-size: 1rem; line-height: 1.2; letter-spacing: .24em; color: var(--dim); margin-bottom: .9em; max-width: none; }
+.kicker { text-transform: none; font-weight: 700; font-size: 1rem; line-height: 1.2; letter-spacing: .02em; color: var(--dim); margin-bottom: .9em; max-width: none; }
 
 /* ---------- The trace: page edge, opening, section breaks ---------- */
 .edge {
@@ -98,7 +98,7 @@ h3 { font-weight: 700; font-size: 1.6rem; line-height: 1; letter-spacing: .04em;
 .open-main { display: grid; gap: clamp(32px, 4vw, 56px) 56px; grid-template-areas: "text" "facts" "hero"; }
 .open-text { grid-area: text; } .open-main .hero { grid-area: hero; } .open-main .facts { grid-area: facts; margin: 0; }
 .open-main .hero img { width: 100%; }
-.eyebrow { font: 700 clamp(.95rem, 1.2vw, 1.1rem)/1.3 var(--head); letter-spacing: .22em; text-transform: uppercase; color: var(--trace); margin: 0 0 clamp(16px, 2vw, 24px); max-width: none; }
+.eyebrow { font: 700 clamp(1.05rem, 1.35vw, 1.25rem)/1.3 var(--head); letter-spacing: .02em; color: var(--trace); margin: 0 0 clamp(16px, 2vw, 24px); max-width: none; }
 .eyebrow span:last-child { white-space: nowrap; }
 @media (max-width: 599px) { .eyebrow span { display: block; } .eyebrow .dot { display: none; } }
 @media (max-width: 399px) { .eyebrow { letter-spacing: .14em; } }
@@ -111,7 +111,7 @@ h3 { font-weight: 700; font-size: 1.6rem; line-height: 1; letter-spacing: .04em;
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; }
 @media (min-width: 1000px) { .facts { grid-template-columns: repeat(4, 1fr); } }
 .facts div { border-top: 1px solid var(--hair); padding-top: 14px; min-width: 0; }
-.facts dt { font: 700 .95rem/1.2 var(--head); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+.facts dt { font: 600 1.05rem/1.2 var(--head); letter-spacing: .02em; color: var(--dim); margin-bottom: 6px; }
 .facts dd { text-wrap: balance; margin: 0; font: 600 clamp(1.1rem, 1.48vw, 1.3rem)/1.2 var(--head); }
 .btn {
   display: inline-block; max-width: 100%;
@@ -156,7 +156,7 @@ h3 { font-weight: 700; font-size: 1.6rem; line-height: 1; letter-spacing: .04em;
 .shift { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; align-self: start; }
 .shift li { display: grid; grid-template-columns: 5.5em 1fr; gap: 16px; align-items: baseline; padding: 14px 0 16px; border-top: 1px solid var(--hair); }
 .shift li:last-child { border-bottom: 1px solid var(--hair); }
-.shift b { font: 700 .95rem/1.2 var(--head); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+.shift b { font: 600 1.05rem/1.2 var(--head); letter-spacing: .02em; color: var(--dim); }
 .shift span { font: 600 clamp(1.35rem, 2vw, 1.7rem)/1.15 var(--head); }
 .shift .was span { color: var(--dim); }
 @media (min-width: 900px) {
@@ -202,7 +202,7 @@ figcaption { color: var(--dim); max-width: 34em; margin-top: clamp(24px, 3vw, 36
 .sprints { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: 8fr 14fr 13fr 15fr; }
 .sprints li { min-width: 0; padding-right: 20px; }
 .sprints h3 { margin: 0 0 6px; }
-.sprints .dates { font: 700 1rem/1.2 var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
+.sprints .dates { font: 600 1.05rem/1.2 var(--head); letter-spacing: .02em; color: var(--dim); margin-bottom: 12px; }
 .sprints .what { max-width: 17em; }
 .sprints .what::first-letter { text-transform: uppercase; }
 @media (max-width: 799px) {
@@ -230,14 +230,14 @@ figcaption { color: var(--dim); max-width: 34em; margin-top: clamp(24px, 3vw, 36
 .part-head h2 { font-size: clamp(2.9rem, 6.2vw, 5.5rem); line-height: .88; }
 
 /* ---------- Dated entries from the decision log ---------- */
-.logged { display: block; font: 700 .95rem/1.2 var(--head); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-top: 14px; }
+.logged { display: block; font: 600 1.05rem/1.2 var(--head); letter-spacing: .02em; color: var(--dim); margin-top: 14px; }
 
 /* ---------- Two-column rows: what happened, and what I did ---------- */
 .rows { list-style: none; margin: 0; padding: 0; display: grid; }
 .rows li { display: grid; gap: 12px 48px; padding: 22px 0 24px; border-top: 1px solid var(--hair); }
 .rows li:last-child { border-bottom: 1px solid var(--hair); }
 .rows li > div { min-width: 0; }
-.rows b { font: 700 .95rem/1.2 var(--head); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); display: block; margin-bottom: 6px; }
+.rows b { font: 600 1.05rem/1.2 var(--head); letter-spacing: .02em; color: var(--dim); display: block; margin-bottom: 6px; }
 .rows p { margin: 0; font-size: clamp(1.1rem, 1.35vw, 1.25rem); line-height: 1.45; }
 @media (min-width: 700px) { .rows li { grid-template-columns: 1fr 1fr; } }
 
@@ -260,6 +260,8 @@ a.play:hover .btn { background: var(--black); color: var(--ink); }
 .contact { display: flex; flex-wrap: wrap; gap: 4px 0; font: 700 1.25rem/1.5 var(--head); letter-spacing: .12em; text-transform: uppercase; }
 .contact a { overflow-wrap: anywhere; text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
 .contact a:hover { color: var(--trace); }
+/* Bigger tap area (44px) for the small text links, without changing how they look */
+.jump, .contact a { display: inline-block; padding: 14px 0; margin: -14px 0; }
 .contact .sep { color: var(--dim); margin: 0 .5em; }
 @media (max-width: 599px) {
   .contact { display: block; letter-spacing: .08em; }
@@ -318,7 +320,7 @@ a.play:hover .btn { background: var(--black); color: var(--ink); }
 <section class="sec leads" id="teaches">
   <div class="wrap stack">
     <h2>One idea per screen</h2>
-    <p class="body">Oscillator, then filter, then envelope, then everything together. Each screen adds one control, so a child never faces the whole synth at once. There is no tutorial: the first tap makes a sound. There are no scores or error states: every setting sounds good.</p>
+    <p class="body">Oscillator, then filter, then envelope, then everything together. Each screen adds one control, so a child never faces the whole synth at once. The first tap makes a sound, so there's no tutorial, and every setting sounds good, so there are no scores or error states.</p>
     <figure class="wide">
       <div class="strip">
         <div class="shot">
@@ -342,7 +344,7 @@ a.play:hover .btn { background: var(--black); color: var(--ink); }
   <div class="wrap">
     <div class="pair">
       <img src="images/filter-detail.webp" width="800" height="570" loading="lazy" alt="Close-up of the filter: the gold cutoff knob, the red resonance knob, and the green scope showing the wave.">
-      <p class="lesson-line"><span class="pull">Turn the <span class="cutoff">cutoff</span> down and the sound goes dark:</span> that one action is both what the app does and the lesson about what a filter is. The app and the lesson were designed as one problem.</p>
+      <p class="lesson-line"><span class="pull">Turn the <span class="cutoff">cutoff</span> down and the sound goes dark:</span> that one action is both what the app does and the lesson about what a filter is.</p>
     </div>
   </div>
 </section>
@@ -357,7 +359,7 @@ a.play:hover .btn { background: var(--black); color: var(--ink); }
         <img src="images/welcome.webp" width="1160" height="920" loading="lazy" alt="The welcome screen: Synths &amp; Synth-ability, a sine wave and a Make Noise button.">
         <span class="btn">Try it in your browser</span>
       </a>
-      <p class="next-line big">Six screens, live in the browser: Welcome, Oscillator, Filter, Envelope, Full Synth and You Did It. Sound starts on the first tap.</p>
+      <p class="next-line big">Six screens, live in the browser: Welcome, Oscillator, Filter, Envelope, Full Synth and You Did It.</p>
     </div>
   </div>
 </section>
@@ -429,27 +431,6 @@ a.play:hover .btn { background: var(--black); color: var(--ink); }
   <div class="wrap">
     <div class="head">
       <p class="kicker">Decision 2</p>
-      <h2>Measure the right thing</h2>
-    </div>
-    <div class="body">
-      <p>Before the pilot, I rewrote its success criteria so each one could be measured cleanly.</p>
-      <span class="logged">Decision log, 28 May</span>
-    </div>
-    <div class="wide criteria">
-      <img src="images/done.webp" width="1160" height="920" loading="lazy" alt="The closing screen: More noise? above four faces, from sad to smiling.">
-      <ul class="rows">
-        <li><div><b>Changed</b><p>The enjoyment rating went from five faces to four.</p></div><div><b>Why</b><p>Both upper faces are clearly smiling, so the 80% target is a clean pass or fail.</p></div></li>
-        <li><div><b>Removed</b><p>"The teacher can run the lesson without me" as a success criterion.</p></div><div><b>Why</b><p>The teacher runs the pilot without me by definition, so it can't be a measure. It became the first debrief question: "Would you run this again?"</p></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 8. Decision 3 -->
-<section class="sec part-end decision" id="decision-3">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">Decision 3</p>
       <h2>Feedback in, change out</h2>
     </div>
     <div class="body">
@@ -477,6 +458,27 @@ a.play:hover .btn { background: var(--black); color: var(--ink); }
   </div>
 </section>
 
+<!-- 8. Decision 3 -->
+<section class="sec part-end decision" id="decision-3">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Decision 3</p>
+      <h2>Measure the right thing</h2>
+    </div>
+    <div class="body">
+      <p>Before the pilot, I rewrote its success criteria so each one could be measured cleanly.</p>
+      <span class="logged">Decision log, 28 May</span>
+    </div>
+    <div class="wide criteria">
+      <img src="images/done.webp" width="1160" height="920" loading="lazy" alt="The closing screen: More noise? above four faces, from sad to smiling.">
+      <ul class="rows">
+        <li><div><b>Changed</b><p>The enjoyment rating went from five faces to four.</p></div><div><b>Why</b><p>Both upper faces are clearly smiling, so the 80% target is a clean pass or fail.</p></div></li>
+        <li><div><b>Removed</b><p>"The teacher can run the lesson without me" as a success criterion.</p></div><div><b>Why</b><p>The teacher runs the pilot without me by definition, so it can't be a measure. It became the first debrief question: "Would you run this again?"</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <div class="trace" aria-hidden="true"><svg viewBox="0 0 240 40"><path d="M0 20V6H40V34H80V6H120V34H160V6H200V34H240V20"/></svg></div>
 
 <!-- 9. What went wrong -->
@@ -486,7 +488,7 @@ a.play:hover .btn { background: var(--black); color: var(--ink); }
     <p>Each of these is in the decision log, with the date and the reason.</p>
     <ul class="wide rows">
       <li><div><b>13 May</b><p>The audio cut out between screens, because each screen was a separate page.</p></div><div><b>What I did</b><p>Rebuilt the prototype as one page with a shared audio engine, so sound carries across all six screens.</p></div></li>
-      <li><div><b>20 May</b><p>The roadmap had fallen behind the real state of the project.</p></div><div><b>What I did</b><p>Restructured it as Done, Now, Next and Later, to match where the project actually was.</p></div></li>
+      <li><div><b>20 May</b><p>The roadmap had fallen behind the real state of the project.</p></div><div><b>What I did</b><p>Restructured it as Done, Now, Next and Later, to match where the project was.</p></div></li>
       <li><div><b>April</b><p>Tracking had split across a duplicate WBS and a separate Kanban board.</p></div><div><b>What I did</b><p>Merged them into one database with five views, as the single source of truth.</p></div></li>
       <li><div><b>April</b><p>The first communication protocol was over-engineered for a project this size.</p></div><div><b>What I did</b><p>Cut it to four touchpoints: weekly update, approvals, testing and final.</p></div></li>
     </ul>
@@ -499,7 +501,7 @@ a.play:hover .btn { background: var(--black); color: var(--ink); }
     <h2>How I used AI</h2>
     <p>AI was a tool on every part of the project. The scope, the plan and every decision in the log were mine.</p>
     <ul class="wide rows">
-      <li><div><b>What AI did</b><p>Research on synthesis, the two child personas, the interface code, the images and drafts of the presentation.</p></div><div><b>What I did</b><p>Set the scope and the plan, made the decisions, and checked the AI's output against the project files.</p></div></li>
+      <li><div><b>What AI did</b><p>Research on synthesis, the two child personas, the interface code, the images and drafts of the presentation.</p></div><div><b>What I did</b><p>Checked everything it produced against the project files before using it.</p></div></li>
       <li><div><b>Where it went wrong</b><p>It stated project status from memory instead of reading the files, and once listed a backlogged feature as shipped.</p></div><div><b>What I did</b><p>Caught it, and set a rule: read the source file before stating anything.</p></div></li>
       <li><div><b>Where it went wrong</b><p>It added content nobody had asked for.</p></div><div><b>What I did</b><p>Removed it and set a rule: state the plan, get it confirmed, then produce, one thing at a time.</p></div></li>
     </ul>
@@ -510,12 +512,11 @@ a.play:hover .btn { background: var(--black); color: var(--ink); }
 <section class="sec" id="since-launch">
   <div class="wrap grid">
     <h2>Since launch</h2>
-    <p>I've kept working on it since the course ended, fixing what I found using it on phones and laptops.</p>
     <ul class="wide rows">
-      <li><div><b>December</b><p>On an iPhone set to silent, the app made no sound.</p></div><div><b>What I did</b><p>Set the audio to play as media, so it now plays on silent on iOS 17 and later.</p></div></li>
-      <li><div><b>December</b><p>Hold and Arp didn't work well together, and held notes could carry on after changing screen.</p></div><div><b>What I did</b><p>Reworked them so Hold keeps one note, Arp plays through the held notes, and everything stops when you change screen.</p></div></li>
-      <li><div><b>December</b><p>On a phone's home screen it had no proper name or icon.</p></div><div><b>What I did</b><p>Added a green wave icon and the name "Synths", so it saves to the home screen and opens like an app.</p></div></li>
-      <li><div><b>December</b><p>Shared links showed no preview, and the buttons on the last screen didn't line up with their text.</p></div><div><b>What I did</b><p>Added a preview image for links on LinkedIn and in messages, and realigned the buttons.</p></div></li>
+      <li><div><b>Silent mode</b><p>On an iPhone set to silent, the app made no sound.</p></div><div><b>What I did</b><p>Set the audio to play as media, so it now plays on silent with iOS 17 and later.</p></div></li>
+      <li><div><b>Hold and Arp</b><p>Arp only kept notes if Hold was also on, and Hold could show keys as held that weren't playing.</p></div><div><b>What I did</b><p>Arp now keeps the notes you tap on its own, and Hold keeps only the note you hear. Held notes also stop when you change screen.</p></div></li>
+      <li><div><b>Home screen</b><p>On a phone's home screen it had no proper name or icon.</p></div><div><b>What I did</b><p>Added a green wave icon and the name "Synths", so it opens from the home screen like an app.</p></div></li>
+      <li><div><b>Sharing and layout</b><p>Shared links showed no preview, and the buttons on the last screen didn't line up with their text.</p></div><div><b>What I did</b><p>Added a preview image for links on LinkedIn and in messages, and realigned the buttons.</p></div></li>
     </ul>
   </div>
 </section>
